@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conecta – Feliz Natal!</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--side:#1d2b53;--orange:#f5821f;--bg:#f0f1f7;--cyan:#00c8e0;--green:#34bfa3;--blue:#2f9bf0;--grey:#c4c4d8;--ink:#33364d}
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;background-color:#f0f1f7}
+.wrap{display:flex;min-height:100vh}
+aside{width:255px;flex:none;background:linear-gradient(180deg,#1d2b53,#1a2547);color:#cfd6ee}
+.logo{height:66px;background:var(--orange);display:flex;align-items:center;padding:0 22px;color:#fff;font-weight:800;font-style:italic;font-size:26px;letter-spacing:-1px;gap:6px}
+.logo small{font-size:9px;font-weight:400;display:block;letter-spacing:0;margin-top:-4px}
+nav{padding:34px 0 20px}
+nav a{display:flex;align-items:center;gap:14px;padding:12px 28px;font-size:14px;color:#8d98bd}
+nav a.on{color:var(--orange)}
+nav a b{font-size:17px;width:22px;text-align:center;font-weight:400}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:66px;background:#fff;display:flex;align-items:center;gap:36px;padding:0 30px;font-size:15px;color:#777b92;box-shadow:0 1px 4px #0001}
+.top .r{margin-left:auto;display:flex;gap:22px;font-size:20px}
+.content{padding:30px;flex:1}
+.banner{border-radius:16px;background:linear-gradient(90deg,#1c2b57,#2759a8);color:#fff;padding:22px 24px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden;border:2px solid #fff3}
+.banner .ic{width:44px;height:44px;border-radius:10px;background:#ffffff26;display:grid;place-items:center;font-size:22px;flex:none}
+.banner h1{font-size:clamp(24px,4.2vw,44px);line-height:1.1;font-weight:800;text-shadow:0 2px 0 #c0392b,0 0 18px #ffd86b99}
+.banner h1 span{color:#ffd86b}
+.banner p{font-size:13px;margin-top:6px;opacity:.92}
+.bar{background:var(--green);margin-top:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;color:#fff;font-size:14px}
+.btn{background:var(--cyan);color:#fff;padding:11px 30px;font-size:13px;text-align:center;min-width:200px}
+.fld select{display:block;margin-top:4px;font-size:12px;padding:4px 6px;width:100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;margin-top:30px;padding-bottom:6px;border-bottom:1px solid #999}
+.t{color:#fff;font-size:12.5px;padding:10px 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:filter .15s}
+.t:hover{filter:brightness(1.12);outline:2px solid #fff}
+#det{margin-top:14px;background:#fff;border:1px solid #ddd;border-top:0}
+#det:empty{display:none}
+.al{background:#48ccb0;color:#fff;font-size:11px;font-weight:700;padding:20px;text-align:center;position:relative}
+.al span{position:absolute;right:14px;top:8px;font-size:20px;cursor:pointer;opacity:.7}
+.dh{background:#00c8e0;color:#fff;font-size:15px;font-weight:700;padding:20px 26px;margin-top:10px}
+.bs{display:flex;flex-wrap:wrap;padding:22px 26px 0}
+.bs span{border:1px solid #00c8e0;color:#00a0b8;font-size:11px;padding:8px 12px;margin-right:-1px}
+.stt{display:flex;flex-wrap:wrap;gap:22px;padding:22px 50px;font-size:12px;color:#555}
+.stt i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:8px}
+.stt i.on{box-shadow:0 0 0 3px #fff,0 0 0 4px #34bfa3}
+.tb{max-width:500px;padding:0 0 10px 40px}
+.rw{display:grid;grid-template-columns:160px 1fr;gap:6px;padding:8px 10px;border-bottom:1px solid #eee;font-size:11px}
+.rw b{font-size:12px;font-weight:500;color:#222}
+.rw textarea{width:100%;height:56px;font:inherit;border:1px solid #ccc}
+.ac{padding:14px 40px 30px;display:flex;gap:14px;flex-wrap:wrap}
+.ac span{background:#34bfa3;color:#fff;padding:12px 24px;font-size:12px;cursor:pointer}
+.t.coord{background:#f5821f!important}
+.t.gold{background:linear-gradient(135deg,#fbe08a,#d4a017 50%,#f9e28f)!important;color:#4a3200;font-weight:700;box-shadow:0 0 12px #f5c542aa}
+.t.gold::before{content:'👑 '}
+.t.sel{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px #1d2b53;position:relative;z-index:1}
+@media(max-width:800px){.tb{padding-left:0}.stt,.ac{padding-left:14px;padding-right:14px}.rw{grid-template-columns:110px 1fr}}
+footer{background:#fff;padding:10px;font-size:12px;color:#888}
+footer b{color:var(--orange);font-weight:400}
+#toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:#c0392b;color:#fff;padding:14px 22px;border-radius:30px;font-size:16px;opacity:0;transition:.3s;z-index:20;box-shadow:0 6px 20px #0004;text-align:center}
+#toast.s{opacity:1;transform:translate(-50%,0)}
+.lights{display:flex;justify-content:space-between;height:28px;margin:-10px 0 4px;overflow:hidden;position:relative;padding:0 6px}
+.lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#2b2b2b}
+.lights i{width:10px;height:15px;margin-top:5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:b 1.1s infinite alternate;position:relative}
+@keyframes b{0%{opacity:1}100%{opacity:.3;box-shadow:0 0 2px 0 var(--c)}}
+@media(max-width:800px){aside{display:none}.top{gap:16px;padding:0 14px}.top .r{display:none}.content{padding:14px}.btn{min-width:100%}}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px}.stats b{color:var(--orange)}.stats i{font-style:normal}
+.t.done{background:#34bfa3!important;opacity:.75}.party .lights i{animation-duration:.25s!important}
+.cf{position:fixed;top:-30px;font-size:22px;z-index:30;pointer-events:none;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.sl{position:fixed;top:18%;left:-300px;font-size:44px;z-index:30;pointer-events:none;white-space:nowrap;animation:sl 6s linear forwards}@keyframes sl{to{transform:translateX(calc(100vw + 400px))}}
+nav a,.btn,#bp{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+ <div class="logo" id="logo">🎅 Conect@<small>a internet começa aqui</small></div>
+ <nav>
+  <a class="on"><b>🎄</b>Meu Painel</a>
+  <a><b>🎅</b>Papai Noel</a>
+  <a><b>🦌</b>Renas</a>
+  <a><b>🎁</b>Presentes</a>
+  <a><b>✉️</b>Cartas ao Noel</a>
+  <a><b>🍗</b>Ceia de Natal</a>
+  <a class="on"><b>⭐</b>Enfeitar a árvore</a>
+  <a class="on"><b>🛟</b>Chamar o Noel</a>
+  <a><b>🔔</b>Sinos</a>
+  <a class="on"><b>👹</b>Grinch detectado</a>
+  <a class="on"><b>🛷</b>Voltar ao Polo Norte</a>
+ </nav>
+</aside>
+<main>
+ <div class="top"><span>🎁 Ações ⌄</span><span>📜 Lista do Noel ⌄</span><span>🛷 Aplicativos ⌄</span>
+  <div class="r"><span>🔍</span><span>🔔</span><span>⛄</span><span>⚠️</span><span>🎄</span><span>🎅</span><span>❄️</span></div></div>
+ <div class="content">
+  <div class="lights"></div><div class="banner"><div class="ic">🎄</div><div><h1>🎄 Feliz <span>Natal</span> a todos! 🎄</h1><p>Atendimentos em aberto · Por usuário · Que 2027 chegue sem nenhum ticket pendente!</p></div></div>
+  <div class="lights" style="margin-top:8px;margin-bottom:-6px"></div><div class="bar">
+   <div class="btn" data-m="🎁 Novo ticket aberto: pedido de férias. Status: aguardando Papai Noel (SLA: 25/12).">Abrir novo presente</div><div class="btn" data-m="🎁 Meus presentes: 0 encontrados. Verifique embaixo da árvore.">Meus presentes</div><div class="btn" data-m="🎁 Presentes do setor: 96 pessoas, 96 presentes, 0 sobrando.">Presentes do setor</div>
+   <div class="fld">Tipo Ticket:<select id="ft"><option value="todos">Todos</option><option value="c">Coordenação</option><option value="g">Gestor</option><option value="x">Colaboradores</option></select></div>
+   <div class="fld">Status :<select id="fs"><option value="todos">Todos</option><option value="ab">Em aberto</option><option value="rs">Resolvidos</option></select></div><div class="fld">Buscar nome:<input id="q" style="display:block;margin-top:4px;font-size:12px;padding:4px 6px;width:130px" placeholder="ex: panetone"></div>
+   <div class="fld">Ocultar não<br>designado:<br><input type="checkbox"></div>
+   <div class="fld">Ordenar<br>agendamento:<br><input type="checkbox"></div>
+   <div class="btn" id="bp" style="min-width:120px;cursor:pointer">Pesquisar</div>
+  </div>
+  <div class="stats">🎫 Em aberto: <b id="op">96</b><span>✅ Resolvidos: <b id="rs">0</b></span><span>👀 <i id="vl">Visitantes</i>: <b id="vis">–</b></span></div><div class="grid" id="g"></div>
+  <div id="det"></div>
+ </div>
+ <footer>2026 © <b>Conecta</b> · Boas festas! 🎄</footer>
+</main>
+</div>
+<canvas id="snow" style="position:fixed;inset:0;pointer-events:none;display:none;z-index:15"></canvas><div id="toast"></div>
+<script>
+var names="Adriano|Ágatha|Alef|Alex Alvim|Alex Santos|Alex Nezio|Aline Dilelo|Aline Elizeu|Alisson|Ana Beatriz|Anny|Artur|Bernardo|Breno|Carlos|Caroline|Cristiane|Dalison|Diego|Dolglas|Douglas|Eduardo|Fabio|Fabricio|Farlen|Felipe Santos|Felipe Magno|Flavio|Gabriel Oliveira|Gabriel Souza|Guilherme Candido|Guilherme Teixeira|Gustavo Paiva|Gustavo Castro|Isaías|Jamison|Jessica|Jhonatha|João Souza|João Peres|João Miranda|João Resende|Jonas|Jonathan|Juan|Juliana|Kajs Nara Santiago|Kevin Lima|Laís|Laura|Leonardo|Lucas Batista|Lucas Souza|Lucas Alves|Lucas Borges|Lucas Lima|Lucas Meireles|Luis Otávio|Luiz Eduardo|Luiz Felipe|Magno B|Marcio|Marco|Maria Eduarda|Mariana|Marina|Marllon|Mateus Lourenço|Matheus Henrique|Matheus Ramão|Michael|Michel|Michelle|Miguel Junio|Miguel Soares|Pablo Almeida|Pablo Gustavo|Pablo Marlon|Paulino|Pedro Rodrigues|Pedro Teixeira|Philip|Rafael Benfenatti|Rafael Santos|Rodolpho|Ryan|Sandro|Sidney|Taicyane|Thomaz|Tiago|Vinicius Amorim|Vinicius Mendes|Wanderson|Weslley|Yuri".split("|");
+var cols=["#c4c4d8","#34bfa3","#00c8e0","#2f9bf0","#00c8e0","#2f9bf0"];
+var g=document.getElementById("g");
+var coord=["Caroline","Cristiane","Kajs Nara Santiago","Felipe Magno","Lucas Alves","Lucas Borges","Paulino","Rafael Santos"],gestor="Lucas Meireles";
+names.forEach(function(n,i){
+  var h=(i*7919+13)*104729%900000+100000;
+  var d=document.createElement("div");d.className="t";d.dataset.n=n;
+  d.style.background=cols[(i*5+Math.floor(i/3))%cols.length];
+  if(n===gestor)d.classList.add("gold");else if(coord.indexOf(n)>-1)d.classList.add("coord");
+  var hh=String(i%24).padStart(2,"0"),mm=String((i*7)%60).padStart(2,"0");
+  d.textContent=h+" - "+n+" - 25/12/2026 "+hh+":"+mm+":00";
+  d.onclick=function(){openT(d,n,h,hh+":"+mm)};
+  g.appendChild(d);
+});
+var MSG2={
+'Adriano':'Primeiro da fila e primeiro da lista do Noel: ping de 1 ms para resolver qualquer chamado. Solução: um Natal sem fila de espera, com a ceia em fibra pura e zero perda de pacote de felicidade.',
+'Ágatha':'Você abriu o ano com sinal forte e fecha com brilho de pisca-pisca em cada porta da ONU. Solução: ceia farta, presentes e um brinde com a família, com atenuação zero.',
+'Alef':'Chamados difíceis chegaram, e você manteve a conexão estável do começo ao fim. Solução: descanso sem notificações, panetone no lugar do alerta e nenhuma queda até janeiro.',
+'Alex Alvim':'Seu uptime de alegria bateu 100% durante o ano. Solução: família reunida, mesa cheia e plantão desligado, com redundância total de abraços.',
+'Alex Santos':'Bom humor sem jitter o ano inteiro: nunca oscilou, nem em dia de fila cheia. Solução: manter o link de bom humor ativo e adicionar chocolate na rota.',
+'Alex Nezio':'Um patch de felicidade já está disponível para você, sem reiniciar o roteador e sem janela de manutenção. Solução: instalar abraços, ceia e muitas risadas.',
+'Aline Dilelo':'Você cuidou de cada detalhe como quem organiza o rack: cabo por cabo, etiqueta por etiqueta. Solução: receber presentes na mesma proporção do capricho.',
+'Aline Elizeu':'Gentileza com o time em banda larga, sem limite de franquia. Solução: devolver em dobro, com carinho, paz e sobremesa extra no upload e no download.',
+'Alisson':'OS aberta por falta de tempo livre, já encaminhada. Solução: três dias de descanso, com o celular em modo avião e nenhum alerta de queda.',
+'Ana Beatriz':'Você trouxe leveza para a fila do ano inteiro, como um Wi-Fi 6 chegando numa casa antiga. Solução: um Natal leve, com muita luz e muito afeto.',
+'Anny':'Seu brilho ilumina o setor melhor que o LED verde de uma ONU conectada. Solução: curtir a ceia sob as luzes certas, com sinal cheio de alegria.',
+'Artur':'Paciência com cliente em CGNAT, DNS lento e roteador congelado: você enfrentou tudo sem perder a calma. Solução: abraço demorado e sobremesa repetida.',
+'Bernardo':'Pedido de descanso sem timeout. Solução: dormir até tarde, comer bem e deixar o trabalho para 2027, com a sessão encerrada de forma segura.',
+'Breno':'Excelente desempenho em horário de pico, quando o tráfego dobrava e o suporte não parava. Solução: um Natal sem pico, só com calma, mesa farta e banda sobrando.',
+'Carlos':'O tipo de colega que todo time quer ter: estável, confiável e sempre online. Solução: presentes à altura e um Natal em paz, sem nenhum LOS vermelho.',
+'Caroline':'Coordenação em atendimento prioritário. Caroline conduziu o time como um bom backbone: sustentou o tráfego pesado, abriu caminhos quando a fila apertou e nunca deixou ninguém sem resposta. Solução: um Natal de reconhecimento, com mesa cheia, família por perto e o descanso que a coordenação merece. Obrigado por liderar com tanto carinho.',
+'Cristiane':'Coordenação em atendimento prioritário. Cristiane mantém o time com a estabilidade de um link dedicado: atenção, organização e uma paciência que ninguém explica. Cada ticket fechado este ano teve o toque dela. Solução: uma noite de Natal tranquila, sem plantão e sem notificação, com muito afeto e comida boa.',
+'Dalison':'Você resolve problema como quem desembrulha presente: com cuidado e sem forçar o conector. Solução: ganhar muitos presentes para desembrulhar, sem nenhum cabo para crimpar.',
+'Diego':'A fila do ano veio com queda de sinal, sinal fraco e roteador travado, e você encarou tudo de sorriso no rosto. Solução: um Natal sem fila e com repeteco na ceia.',
+'Dolglas':'Um Natal sem erro 404 é o que você merece: paz encontrada, família presente e mesa completa. Solução: resposta 200 OK em todas as requisições de felicidade.',
+'Douglas':'Pausa merecida aprovada. Solução: fechar o sistema, abrir o panetone e desejar Feliz Natal a todos, com o notebook desligado da tomada.',
+'Eduardo':'O time funciona melhor com você por perto, como uma rede redundante: se uma rota cai, você já está lá. Solução: ceia ao lado de quem importa e muita risada.',
+'Fabio':'Você carregou o ano inteiro com bom humor, sem perda de pacote. Solução: descarregar tudo em uma boa ceia em família, em alta velocidade de download.',
+'Fabricio':'OS aberta por cansaço acumulado, com prioridade alta. Solução: descanso, abraços e nenhuma reunião até o Ano Novo, com o firmware do ânimo atualizado.',
+'Farlen':'Você levou alegria ao setor sem precisar abrir chamado, como um sinal que chega forte sem precisar de repetidor. Solução: Natal cheio de luz e de gente querida.',
+'Felipe Santos':'Dedicação aprovada sem nenhuma pendência, com latência baixa e resposta rápida em cada atendimento. Solução: presentes, ceia e dias de folga.',
+'Felipe Magno':'Coordenação em atendimento prioritário. Felipe Magno liderou pelo exemplo, deu suporte ao time a cada virada de fila e ajudou muita gente a crescer, como um bom switch que distribui tudo sem perder nada. Solução: um Natal de paz e agradecimento, com presentes, família reunida e descanso sem culpa.',
+'Flavio':'Você ajudou o time sempre que foi preciso, em qualquer horário e em qualquer canal. Solução: receber a ajuda do Noel em forma de presentes, com entrega expressa.',
+'Gabriel Oliveira':'Você fechou o ano com a cabeça no lugar e o coração aquecido, como um roteador com a temperatura sob controle. Solução: Natal em paz e sem plantão.',
+'Gabriel Souza':'Ceia sem limite de tickets por prato: pedido aprovado, com direito a sobremesa e sem franquia de repetição.',
+'Guilherme Candido':'Soluções criativas apareceram durante o ano, daquelas que o manual de rede nem previa. Solução: um Natal bem criativo, com muita luz e alegria.',
+'Guilherme Teixeira':'Você dá conta de tudo com calma, mesmo quando todas as portas da OLT acendem ao mesmo tempo. Solução: reiniciar as energias com bastante descanso e mesa farta.',
+'Gustavo Paiva':'O time ficou mais leve com sua presença, como uma rede sem gargalo. Solução: ser presenteado com a mesma leveza, sem nenhum limite de banda.',
+'Gustavo Castro':'Natal de alta disponibilidade solicitado: família sempre perto, coração sempre aberto e 99,9% de uptime de abraços.',
+'Isaías':'Calma e bom humor em qualquer fila, mesmo diante de cliente com sinal em -28 dBm. Solução: Natal de paz, muita união e sinal cheio de alegria.',
+'Jamison':'Você atravessou o ano com garra, como cabo de fibra que aguenta curva sem perder o sinal. Solução: parar, respirar e curtir cada garfada da ceia.',
+'Jessica':'Seu brilho supera o de qualquer enfeite de Natal e o de qualquer LED de equipamento. Solução: um Natal à altura, cheio de carinho.',
+'Jhonatha':'Você superou desafios sem perder o sorriso, até nos dias em que o link caiu na hora errada. Solução: presentes, família e uma boa noite de sono.',
+'João Souza':'Excelente desempenho e simpatia acima da média, com throughput de sobra. Solução: um Natal acima da média também.',
+'João Peres':'Pausa sem previsão de retorno antes de 2027, solicitada e aprovada, com ceia incluída. Solução: descanso em modo standby, sem nenhum ping de trabalho.',
+'João Miranda':'Você ajudou muita gente ao longo do ano, resolvendo problema de conexão com um sorriso no rosto. Solução: agora é a sua vez de ser cuidado, com carinho e comida boa.',
+'João Resende':'Seu trabalho faz diferença para toda a equipe, como o cabo que mantém tudo ligado nos bastidores. Solução: um Natal de reconhecimento e muitos abraços.',
+'Jonas':'Você enfrentou a fila com garra e bom humor, ticket por ticket, rota por rota. Solução: ceia em dobro e risadas garantidas.',
+'Jonathan':'Fim de ano sem estresse solicitado. Solução: reiniciar o ânimo, curtir a família e deixar o resto para 2027, sem janela de manutenção.',
+'Juan':'Você alegrou o setor mais do que qualquer pisca-pisca de árvore. Solução: luzes acesas para você também, com todas as portas em verde.',
+'Juliana':'Você cuida do time com atenção e carinho, como quem confere cada conector antes de fechar a caixa. Solução: receber o mesmo cuidado neste Natal.',
+'Kajs Nara Santiago':'Coordenação em atendimento prioritário. Kajs Nara cuidou do time com dedicação, guiou cada pessoa quando precisou e manteve o setor de pé nos dias mais corridos, como um nobreak que segura tudo na hora da queda de energia. Solução: desligar o notebook, abraçar quem ama e curtir um Natal à altura de toda a liderança que entregou.',
+'Kevin Lima':'Você trouxe energia nova para o time, como um firmware que chega corrigindo tudo. Solução: recarregar a bateria com ceia, descanso e boa companhia.',
+'Laís':'Você torna o dia mais leve para quem está por perto, com a calma de quem faz reset de roteador e já deixa tudo funcionando. Solução: um Natal tão leve quanto você.',
+'Laura':'Seu sorriso resolve mais que muito reinício de equipamento. Solução: guardar esse sorriso para a ceia, com a conexão da família no máximo.',
+'Leonardo':'Dedicação em cada chamado, da primeira OS ao último teste de ping. Solução: um Natal de dedicação total à família e ao descanso.',
+'Lucas Batista':'Você segura as pontas até nos dias difíceis, como um failover que entra em ação sem ninguém perceber. Solução: folga, presente e um Natal tranquilo.',
+'Lucas Souza':'Escalonamento direto para a mesa da ceia solicitado. Solução: aprovado, com prioridade máxima e zero tempo de espera no atendimento.',
+'Lucas Alves':'Coordenação em atendimento prioritário. Lucas Alves manteve a coordenação firme e o time unido, com a calma de quem sabe resolver até o que parecia impossível, do cabo rompido ao sinal que sumiu. Solução: Natal sem pendência, ceia farta e muitos agradecimentos de quem trabalha ao lado dele.',
+'Lucas Borges':'Coordenação em atendimento prioritário. Lucas Borges foi apoio constante para o time e deu direção nos momentos em que mais se precisou, como um bom roteador de borda que sempre encontra o caminho. Solução: um Natal cheio de reconhecimento, com a família ao redor e nenhum chamado para escalonar.',
+'Lucas Lima':'Firmeza e leveza no trabalho, como fibra: fina, resistente e muito rápida. Solução: um Natal firme em alegria e leve em preocupações.',
+'Lucas Meireles':'Gestor do setor em atendimento de máxima prioridade, com SLA ilimitado de gratidão. Lucas Meireles conduziu a equipe inteira ao longo do ano, como o núcleo de uma rede bem projetada: abriu caminhos, apoiou coordenadores e colaboradores e manteve o setor funcionando com liderança e humanidade, mesmo nos dias de pico, de queda e de fila cheia. Todo o time agradece por cada decisão, cada orientação e cada voto de confiança. Solução: um Natal de paz, saúde e muita alegria ao lado de quem ama, e um 2027 com ainda mais conquistas e nenhum LOS vermelho. Ticket encerrado com louvor. Feliz Natal, chefe! 🎄👑',
+'Luis Otávio':'Ano inteiro em modo de alta performance, com consumo máximo de banda. Solução: modo descanso ativado até janeiro, com o plantão em modo avião.',
+'Luiz Eduardo':'Você ajudou o time sem pedir nada em troca, como um cabo que só conduz o sinal e nunca reclama. Solução: o Noel entregar tudo o que você merece.',
+'Luiz Felipe':'Sua calma acalma o setor inteiro, mesmo quando o painel da OLT fica todo vermelho. Solução: um Natal sereno, com a família reunida.',
+'Magno B':'Você sempre chega com boas ideias, daquelas que melhoram a rota inteira. Solução: ideia aprovada: ceia, presentes e descanso.',
+'Marcio':'Muita experiência e muita boa vontade, de quem já viu todo tipo de erro de configuração. Solução: um Natal à altura, com mesa cheia e coração tranquilo.',
+'Marco':'Você fez o ano render mais do que o esperado, com a eficiência de um link bem dimensionado. Solução: curtir os frutos com panetone e boa conversa.',
+'Maria Eduarda':'Você traz alegria a cada atendimento, como um sinal forte que chega em todos os cômodos da casa. Solução: um Natal cheio de alegria de volta.',
+'Mariana':'Você conduz o dia com gentileza, como um bom roteador que distribui banda para todo mundo. Solução: um Natal gentil, com abraços e boa comida.',
+'Marina':'Luzes, música e família ao redor solicitadas. Solução: tudo aprovado, sem necessidade de justificativa, com Wi-Fi liberado só para as mensagens de Feliz Natal.',
+'Marllon':'Disposição de sobra durante o ano inteiro, mesmo com a fila crescendo. Solução: usar a disposição para repetir a sobremesa.',
+'Mateus Lourenço':'Você é peça-chave no time, daquelas que, se sair, a rede inteira sente. Solução: Natal com reconhecimento e presentes à altura.',
+'Matheus Henrique':'Você enfrentou a correria sem perder a pose, nem quando os chamados chegaram todos de uma vez. Solução: pausa merecida, com ceia sem pressa.',
+'Matheus Ramão':'Sua boa vontade resolve muitos problemas, do cliente sem sinal ao roteador sem senha. Solução: boa vontade retribuída em forma de presentes.',
+'Michael':'Você ajuda com um sorriso no rosto, sempre disposto a revisar mais uma vez o cabeamento. Solução: ser recebido com um sorriso do tamanho do Natal.',
+'Michel':'Você transforma o dia difícil em dia leve, como quem troca um patch cord e o sinal volta na hora. Solução: uma noite de Natal tão leve quanto isso.',
+'Michelle':'Você tem brilho próprio no setor, mais forte que qualquer LED de rack. Solução: um Natal que brilhe tanto quanto você.',
+'Miguel Junio':'Comprometimento digno de aplausos, em cada OS aberta e em cada teste de velocidade. Solução: aplausos, presentes e ceia farta.',
+'Miguel Soares':'Você acerta até quando a fila está cheia e o painel mostra tudo em vermelho. Solução: um Natal sem fila e com muito acerto na ceia.',
+'Pablo Almeida':'Desconexão total solicitada. Solução: aprovada, com direito a rede (de descanso, claro), família e muita comida boa.',
+'Pablo Gustavo':'Você mantém a calma em qualquer correria, como um bom QoS que prioriza o que importa. Solução: calma garantida para o fim de ano inteiro.',
+'Pablo Marlon':'Seu trabalho fez diferença o ano inteiro, mesmo nos bastidores, onde ninguém vê o cabo, mas todo mundo usa a internet. Solução: um Natal que faça diferença para você.',
+'Paulino':'Coordenação em atendimento prioritário. Paulino traz experiência e tranquilidade para o setor, e o time se sente mais seguro com ele por perto, como uma rede com redundância bem feita. Solução: uma noite de Natal serena, com mesa farta, boas histórias e o merecido agradecimento de toda a equipe.',
+'Pedro Rodrigues':'Você resolveu muito sem fazer alarde, como um bom failover que ninguém percebe. Solução: uma noite de Natal com todo o alarde que você merece.',
+'Pedro Teixeira':'Presença constante e bom humor fácil, como um ping estável em qualquer horário. Solução: o melhor presente, que é tempo livre e boa companhia.',
+'Philip':'Você traz ideias novas para o time, como uma atualização que melhora a rede inteira. Solução: ideias para 2027 só depois do panetone.',
+'Rafael Benfenatti':'Você encarou o ano com profissionalismo, do primeiro ticket à última visita técnica. Solução: um Natal sem pauta, sem reunião e sem pressa.',
+'Rafael Santos':'Coordenação em atendimento prioritário. Rafael Santos acompanhou o time de perto, organizou a casa e ajudou a transformar problema em solução, do diagnóstico ao teste final de conexão. Solução: Natal de descanso pleno, com abraços, presentes e a certeza de que a equipe agradece cada esforço.',
+'Rodolpho':'Sua experiência salva o time várias vezes, como aquele técnico que descobre o cabo solto no primeiro olhar. Solução: descanso, ceia e agradecimento.',
+'Ryan':'Muita energia e ótima vontade de aprender, daquelas que fazem qualquer rede evoluir. Solução: aprender a descansar também, sem nenhum treinamento de firmware.',
+'Sandro':'Sua serenidade faz bem ao setor, como uma rede sem queda no meio da noite. Solução: um Natal sereno e de coração cheio.',
+'Sidney':'Você resolveu o que apareceu pela frente, de TV sem acesso a roteador sem sinal. Solução: curtir uma pausa sem nenhum chamado novo.',
+'Taicyane':'Seu brilho ilumina o time, como uma ONU com todos os LEDs em verde. Solução: pisca-pisca aceso, ceia pronta e abraço apertado.',
+'Thomaz':'Dedicação aos detalhes, de cada conector bem encaixado a cada configuração revisada. Solução: um Natal caprichado, cheio de detalhes de carinho.',
+'Tiago':'Você faz a diferença na equipe, como um bom cabo que liga tudo sem ninguém notar. Solução: um Natal cheio de diferença boa: paz, riso e abraço.',
+'Vinicius Amorim':'Você carrega amor até no sobrenome, e isso se vê em cada atendimento. Solução: um Natal cheio de amor, presentes e família, com sinal sempre forte.',
+'Vinicius Mendes':'Você contribuiu com o time em todos os momentos, como uma rota sempre disponível. Solução: presentes e ceia como forma de agradecimento.',
+'Wanderson':'Você caminhou muito neste ano, de visita técnica em visita técnica. Solução: parar, respirar e curtir o Natal sem pressa.',
+'Weslley':'Seu bom humor é contagiante, se espalha mais rápido que sinal de mesh. Solução: contagiar a família inteira na noite de Natal.',
+'Yuri':'Você fechou o ano em alta, com o gráfico de desempenho sempre para cima. Solução: brindar com os seus, comer bem e descansar sem culpa.'
+};
+var MSG={
+'Adriano':"Cliente furou a fila do Noel e ainda disse \"com licença\". Solução: presente prioritário e ceia sem fila.",
+'Ágatha':"Cliente brilha mais que pisca-pisca e sem precisar de tomada. Solução: ceia, presentes e zero fio embolado.",
+'Alef':"Cliente é a primeira letra do alfabeto e quer ser o primeiro no panetone. Solução: aprovado, a ordem alfabética ajuda.",
+'Alex Alvim':"Cliente exige 100% de uptime de alegria. Solução: família reunida, mesa cheia e nenhum plantão.",
+'Alex Santos':"Cliente reporta bug: não para de rir das próprias piadas. Solução: não corrigir, é feature.",
+'Alex Nezio':"Cliente pede patch de felicidade. Solução: instalar abraços e ceia, sem reiniciar o estômago.",
+'Aline Dilelo':"Cliente enfeitou o ano inteiro como árvore de Natal. Solução: receber os presentes embaixo dela.",
+'Aline Elizeu':"Cliente vazou simpatia demais pelo setor. Solução: sem correção, mas com sobremesa em dobro.",
+'Alisson':"Cliente abre chamado: tempo livre não encontrado. Solução: três dias de descanso e celular no silencioso.",
+'Ana Beatriz':"Cliente quer terminar o ano com a mesma leveza com que atende. Solução: aprovado, com luzinhas.",
+'Anny':"Cliente ilumina o setor sem gastar conta de luz. Solução: ceia sob as luzes certas.",
+'Artur':"Cliente tem paciência de rei. Solução: coroa de papel, mesa farta e súdito servindo a sobremesa.",
+'Bernardo':"Cliente pede descanso sem timeout. Solução: dormir até tarde e deixar o relógio sem sinal.",
+'Breno':"Cliente foi incrível em horário de pico. Solução: Natal sem pico, só calma e rabanada.",
+'Carlos':"Cliente é o Ctrl+C Ctrl+V do bom humor no time. Solução: copiar a alegria para a família toda.",
+'Caroline':'Coordenação em atendimento prioritário. Caroline conduziu o time com firmeza e cuidado, abriu caminhos quando a fila apertou e nunca deixou ninguém sem resposta. Solução: um Natal de reconhecimento, com a mesa cheia, a família por perto e o descanso que a coordenação merece. Obrigado por liderar com tanto carinho.',
+'Cristiane':'Coordenação em atendimento prioritário. Cristiane sustenta o time com atenção, organização e uma paciência que ninguém explica. Cada ticket fechado este ano teve o toque dela. Solução: uma noite de Natal tranquila, sem plantão e sem notificação, com muito afeto e comida boa.',
+'Dalison':"Cliente desembrulha problema como quem desembrulha presente. Solução: muitos presentes para desembrulhar.",
+'Diego':"Cliente enfrentou a fila do ano de cara boa. Solução: Natal sem fila e repeteco na ceia.",
+'Dolglas':"Cliente merece um Natal sem erro 404: paz encontrada e mesa completa.",
+'Douglas':"Cliente solicita Ctrl+Alt+Del no estresse. Solução: fechar o sistema e abrir o panetone.",
+'Eduardo':"Cliente faz o time funcionar melhor ligado na tomada. Solução: desligar da tomada e ligar na ceia.",
+'Fabio':"Cliente carregou o ano nas costas. Solução: descarregar numa rede, com rabanada na mão.",
+'Fabricio':"Cliente abre chamado por cansaço acumulado desde março. Solução: descanso e zero reunião até o Ano Novo.",
+'Farlen':"Cliente alegrou o setor sem abrir um único chamado. Solução: Natal cheio de gente querida.",
+'Felipe Santos':"Cliente teve a dedicação aprovada sem nenhuma pendência. Solução: presentes, ceia e folga.",
+'Felipe Magno':'Coordenação em atendimento prioritário. Felipe Magno liderou pelo exemplo, apoiou o time em cada virada de fila e ajudou muita gente a crescer ao longo do ano. Solução: um Natal de paz e agradecimento, com presentes, família reunida e descanso sem culpa.',
+'Flavio':"Cliente ajudou o time o ano todo. Solução: o Noel assume o suporte e ele só recebe.",
+'Gabriel Oliveira':"Cliente tem nome de anjo e comportamento também. Solução: Natal de anjo, com paz, ceia e zero plantão.",
+'Gabriel Souza':"Cliente solicita ceia sem limite de tickets por prato. Solução: aprovado, com sobremesa.",
+'Guilherme Candido':"Cliente é sinônimo de solução criativa. Solução: Natal criativo, com luzes e mesa cheia.",
+'Guilherme Teixeira':"Cliente dá conta de tudo com calma. Solução: reiniciar as energias sem fechar nenhuma aba.",
+'Gustavo Paiva':"Cliente deixa o time leve só de aparecer. Solução: ser presenteado com a mesma leveza.",
+'Gustavo Castro':"Cliente solicita Natal de alta disponibilidade. Solução: família sempre perto e coração sempre aberto.",
+'Isaías':"Cliente já previa este Natal desde o primeiro trimestre. Solução: confirmar a profecia com ceia farta.",
+'Jamison':"Cliente atravessou o ano com garra. Solução: parar, respirar e provar um pouco de cada prato.",
+'Jessica':"Cliente brilha mais que enfeite de supermercado. Solução: Natal à altura do brilho.",
+'Jhonatha':"Cliente superou desafios sem perder o sorriso. Solução: presentes, família e noite bem dormida.",
+'João Souza':"Cliente tem simpatia acima da média, e a média já é alta. Solução: Natal acima da média.",
+'João Peres':"Cliente pede pausa sem previsão de retorno antes de 2027. Solução: aprovado, ceia incluída.",
+'João Miranda':"Cliente ajudou meio setor este ano. Solução: agora é a vez dele ser cuidado.",
+'João Resende':"Cliente faz diferença para toda a equipe. Solução: abraço e presente tamanho GG.",
+'Jonas':"Cliente sobreviveu ao ano e não foi engolido por nenhuma baleia. Solução: ceia em dobro.",
+'Jonathan':"Cliente pede fim de ano sem estresse. Solução: reiniciar o ânimo e deixar o resto para 2027.",
+'Juan':"Cliente alegrou o setor mais que o pisca-pisca. Solução: acender as luzes dele também.",
+'Juliana':"Cliente cuida do time como árvore de Natal: com carinho e sem derrubar bolinha. Solução: receber o mesmo cuidado.",
+'Kajs Nara Santiago':'Coordenação em atendimento prioritário. Kajs Nara cuidou do time com dedicação, guiou cada pessoa quando precisou e manteve o setor de pé nos dias mais corridos. Solução: desligar o notebook, abraçar quem ama e curtir um Natal à altura de toda a liderança que entregou.',
+'Kevin Lima':"Cliente trouxe energia nova para o time e ainda tem bateria sobrando. Solução: recarregar com ceia, descanso e boa companhia.",
+'Laís':"Cliente deixa o dia mais leve. Solução: Natal tão leve quanto ela, com direito a doce.",
+'Laura':"Cliente tem sorriso que resolve mais que reinício de sistema. Solução: guardar o sorriso para a ceia.",
+'Leonardo':"Cliente merece Oscar de melhor colega. Solução: premiar com presente e discurso de agradecimento.",
+'Lucas Batista':"Cliente segurou as pontas até em dia difícil. Solução: folga, presente e Natal tranquilo.",
+'Lucas Souza':"Cliente solicita escalonamento direto para a mesa da ceia. Solução: aprovado, prioridade máxima.",
+'Lucas Alves':'Coordenação em atendimento prioritário. Lucas Alves manteve a coordenação firme e o time unido, com a calma de quem sabe resolver até o que parecia impossível. Solução: Natal sem pendência, ceia farta e muitos agradecimentos de quem trabalha ao lado dele.',
+'Lucas Borges':'Coordenação em atendimento prioritário. Lucas Borges foi apoio constante para o time e deu direção nos momentos em que mais se precisou. Solução: um Natal cheio de reconhecimento, com a família ao redor e nenhum chamado para escalonar.',
+'Lucas Lima':"Cliente trabalhou firme e leve, tipo pavê no ponto. Solução: Natal firme em alegria e leve em preocupação.",
+'Lucas Meireles':'Gestor do setor em atendimento de máxima prioridade, com SLA ilimitado de gratidão. Lucas Meireles conduziu a equipe inteira ao longo do ano, abriu caminhos, apoiou coordenadores e colaboradores e manteve o setor funcionando com liderança e humanidade. Todo o time agradece por cada decisão, cada orientação e cada voto de confiança. Solução: um Natal de paz, saúde e muita alegria ao lado de quem ama, e um 2027 com ainda mais conquistas. Ticket encerrado com louvor. Feliz Natal, chefe! 🎄👑',
+'Luis Otávio':"Cliente viveu o ano em alta performance. Solução: modo avião ativado até janeiro.",
+'Luiz Eduardo':"Cliente ajudou o time sem pedir nada em troca. Solução: o Noel entrega tudo de uma vez.",
+'Luiz Felipe':"Cliente tem calma que contagia o setor. Solução: Natal sereno, família reunida e zero notificação.",
+'Magno B':"Cliente é magnânimo por natureza. Solução: Natal magnânimo, com ceia de rei.",
+'Marcio':"Cliente tem experiência de sobra e boa vontade infinita. Solução: mesa cheia e coração tranquilo.",
+'Marco':"Cliente marcou presença o ano todo. Solução: marcar também a folga e não faltar na ceia.",
+'Maria Eduarda':"Cliente traz alegria a cada atendimento. Solução: alegria de volta, com juros.",
+'Mariana':"Cliente conduz o dia com gentileza. Solução: Natal gentil, com abraços e bom prato.",
+'Marina':"Cliente solicita luzes, música e família ao redor. Solução: aprovado sem justificativa.",
+'Marllon':"Cliente sobrou em disposição neste ano. Solução: usar a disposição para repetir a sobremesa.",
+'Mateus Lourenço':"Cliente é peça-chave: sem ele o quebra-cabeça do time não fecha. Solução: presentes à altura.",
+'Matheus Henrique':"Cliente enfrentou a correria sem perder a pose. Solução: pausa com ceia sem pressa.",
+'Matheus Ramão':"Cliente resolve muito com boa vontade. Solução: boa vontade devolvida em presente.",
+'Michael':"Cliente ajuda sempre sorrindo. Solução: ser recebido com um sorriso do tamanho do Natal.",
+'Michel':"Cliente já pediu sertanejo na ceia. Solução: aprovado, desde que tenha Jingle Bells também.",
+'Michelle':"Cliente tem brilho próprio e dispensa pisca-pisca. Solução: Natal que brilhe tanto quanto ela.",
+'Miguel Junio':"Cliente tem nome de arcanjo e trabalho celestial. Solução: aplausos, presentes e ceia farta.",
+'Miguel Soares':"Cliente acerta até com a fila cheia. Solução: Natal sem fila e com acerto na ceia.",
+'Pablo Almeida':"Cliente solicita desconexão total. Solução: aprovada, com rede, família e comida boa.",
+'Pablo Gustavo':"Cliente mantém a calma em qualquer correria. Solução: calma garantida até o Ano Novo.",
+'Pablo Marlon':"Cliente fez diferença o ano inteiro. Solução: um Natal que faça diferença para ele.",
+'Paulino':'Coordenação em atendimento prioritário. Paulino traz experiência e tranquilidade para o setor, e o time se sente mais seguro com ele por perto. Solução: uma noite de Natal serena, com mesa farta, boas histórias e o merecido agradecimento de toda a equipe.',
+'Pedro Rodrigues':"Cliente resolve sem alarde. Solução: noite de Natal com todo o alarde que ele merece.",
+'Pedro Teixeira':"Cliente tem presença constante e humor fácil. Solução: tempo livre e boa companhia.",
+'Philip':"Cliente traz ideias novas. Solução: ideias para 2027 só depois do panetone.",
+'Rafael Benfenatti':"Cliente encarou o ano com profissionalismo. Solução: Natal sem pauta, reunião ou pressa.",
+'Rafael Santos':'Coordenação em atendimento prioritário. Rafael Santos acompanhou o time de perto, organizou a casa e ajudou a transformar problema em solução. Solução: Natal de descanso pleno, com abraços, presentes e a certeza de que a equipe agradece cada esforço.',
+'Rodolpho':"Cliente tem nome de rena famosa e já está com o nariz vermelho de tanto trabalho. Solução: descanso e ceia.",
+'Ryan':"Cliente tem energia de sobra e vontade de aprender. Solução: aprender a descansar.",
+'Sandro':"Cliente tem serenidade que faz bem ao setor. Solução: Natal sereno de coração cheio.",
+'Sidney':"Cliente resolveu tudo o que apareceu pela frente. Solução: pausa sem chamado novo.",
+'Taicyane':"Cliente ilumina o time. Solução: pisca-pisca aceso, ceia pronta e abraço apertado.",
+'Thomaz':"Cliente só acredita vendo. Solução: ver a mesa de Natal cheia para crer e comer para confirmar.",
+'Tiago':"Cliente faz diferença na equipe. Solução: Natal cheio de paz, riso e abraço.",
+'Vinicius Amorim':"Cliente carrega amor até no sobrenome. Solução: Natal cheio de amor, presentes e família.",
+'Vinicius Mendes':"Cliente contribuiu em todos os momentos. Solução: presentes e ceia como agradecimento.",
+'Wanderson':"Cliente caminhou muito este ano. Solução: parar, respirar e curtir o Natal sem pressa.",
+'Weslley':"Cliente tem bom humor contagioso, só no bom sentido. Solução: contagiar a família na noite de Natal.",
+'Yuri':"Cliente foi ao espaço e voltou em alta. Solução: aterrissar na ceia e descansar sem culpa.",
+'Papai Noel':"Chamado interno: entregar 8 bilhões de presentes até 25/12. Solução: comer os cookies, deixar o leite e passar a madrugada sem abrir ticket novo. Feliz Natal, time! 🎅"
+};
+function openT(el,n,num,hr){track(n);
+  document.querySelectorAll('.t.sel').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');
+  var isG=n===gestor,isC=coord.indexOf(n)>-1;
+  var msg=isG?'Gestor do setor em atendimento de prioridade maxima. '+n+' conduziu o time o ano inteiro e a equipe agradece. Solucao: ceia farta, muitos presentes e descanso merecido. Retorno previsto para 2027.'
+   :isC?'Coordenacao em atendimento prioritario. '+n+' cuidou do time o ano todo e merece um Natal tranquilo. Solucao: desligar o notebook, abracar a familia e voltar em 2027 com energia total.'
+   :'Cliente informa que trabalhou o ano inteiro com dedicacao, resolveu muitos tickets e merece um Natal cheio de paz, amor e presentes. Solucao: ceia farta, familia por perto e retorno em 2027 com as energias renovadas.';
+  msg=msg.replace('maxima','máxima').replace('Solucao','Solução').replace('Coordenacao','Coordenação').replace('prioritario','prioritário').replace('dedicacao','dedicação').replace('familia','família').replace('abracar','abraçar');
+  msg=(['Caroline','Cristiane','Kajs Nara Santiago','Felipe Magno','Lucas Alves','Lucas Borges','Paulino','Rafael Santos','Lucas Meireles','Laura'].indexOf(n)>-1?MSG[n]:MSG2[n]||MSG[n])||msg;
+  var rows=[['Data/Hora Abertura:','25/12/2026 '+hr+':00'],['Atendente Abertura:','papai_noel_25dez'],['Atendente Responsável:','Mamãe Noel'],['Serviço:','Ceia de Natal vinculada'],['Tipo:','Atendimento natalino 🎅'],['Contato Abertura:',n],['Telefone de Contato:','25-12-2026 (Ho ho ho)'],['Descrição Abertura:',msg]];
+  var btns=['🛷 Transferir p/ Polo Norte','🎁 Vincular presente','⏰ Programar retorno','✉️ Enviar cartas','📜 Consultar lista do Noel','🔔 Enviar Sinos (N)','💌 Enviar Email (N)','🎄 Enviar Abraço (N)'];
+  var st=[['#34bfa3','Pendente de presente',1],['#f0506e','Coordenação',0],['#ffb400','Aguardando Papai Noel',0],['#c4c4d8','Retornar em 2027',0]];
+  var D=document.getElementById('det');
+  D.innerHTML=`<div class='al'>🎅 Prazo máximo para solução: 24 horas até o Natal. Ho ho ho!<span onclick='this.parentNode.remove()'>×</span></div>
+<div class='dh'>110346747: ${num} - ${n} - Polo Norte ❄️</div>
+<div class='bs'>${btns.map(function(b){return '<span>'+b+'</span>'}).join('')}</div>
+<div class='stt'>${st.map(function(s){return '<span><i class="'+(s[2]?'on':'')+'" style="background:'+s[0]+'"></i>'+s[1]+'</span>'}).join('')}</div>
+<div class='tb'>${rows.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('')}<div class='rw'><b>Atendimento:</b><textarea>Ho ho ho! Feliz Natal, ${n}! Obrigado por mais um ano de parceria. 🎄</textarea></div></div>
+<div class='ac'><span class='g1'>Gravar desejo</span><span class='g2'>Encerrar com Feliz Natal</span></div>`;
+  D.querySelector('.g1').onclick=function(){toast('✨ Desejo gravado!')};
+  D.querySelector('.g2').onclick=function(){resolve(el,n)};
+  D.scrollIntoView({behavior:'smooth',block:'start'});
+}
+var tt;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.className="s";clearTimeout(tt);tt=setTimeout(function(){t.className=""},2200)}
+var lc=["#ff3b3b","#ffd23f","#3bd16f","#3b9bff","#ff7bd5"];
+document.querySelectorAll(".lights").forEach(function(w){
+  for(var i=0;i<46;i++){var b=document.createElement("i");b.style.setProperty("--c",lc[i%lc.length]);
+    b.style.animationDelay=((i%5)*0.25)+"s";b.style.animationDuration=(0.9+(i%3)*0.3)+"s";w.appendChild(b)}
+});
+
+var seen={},sx0=document.getElementById("snow"),sc=sx0.getContext("2d"),fl=[],sOn=false;
+function nz(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function conf(){var e=["🎉","⭐","🎁","❄️","🎄","🔔"];for(var i=0;i<36;i++){var s=document.createElement("span");s.className="cf";s.textContent=e[i%6];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2)+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},4200,s)}}
+function upd(){var r=document.querySelectorAll("#g .t[data-done]").length;document.getElementById("rs").textContent=r;document.getElementById("op").textContent=names.length-r}
+function resolve(el,n){if(n==="Papai Noel")return toast("🎅 O ticket do Noel só fecha no dia 25. Ho ho ho!");
+ if(el.dataset.done)return toast("✅ Esse ticket já foi resolvido!");el.dataset.done=1;el.classList.add("done");el.textContent="✅ "+el.textContent;upd();conf();toast("🎅 Ticket encerrado. Feliz Natal, "+n+"!");
+ if(document.querySelectorAll("#g .t[data-done]").length===names.length){if(!sOn)snow();conf();setTimeout(conf,900);toast("🏆 Todos os tickets resolvidos! SLA de Natal: 100%. Feliz Natal, time!")}}
+function track(n){if(n==="Papai Noel")return;seen[n]=1;if(Object.keys(seen).length===10&&!document.getElementById("egg")){var d=document.createElement("div");d.id="egg";d.className="t gold";d.dataset.n="Papai Noel";d.textContent="000001 - Papai Noel - 24/12/2026 23:59:00";d.onclick=function(){openT(d,"Papai Noel",1,"23:59")};g.insertBefore(d,g.firstChild);conf();toast("🎅 Ticket secreto desbloqueado: o do Papai Noel!")}}
+var KW={panetone:"🍞 Panetone com ou sem uva-passa? Polêmica aberta, sem previsão de solução.",grinch:"👹 Grinch localizado. Coração em 3 tamanhos a menos, em tratamento.",noel:"🎅 Papai Noel em atendimento. Posição na fila: 1 de 8 bilhões.",rabanada:"🍞 Rabanada detectada. Ticket resolvido antes de abrir.",natal:"🎄 Natal encontrado! Ele está em todos os 96 tickets."};
+function filt(){var q=nz(document.getElementById("q").value),st=document.getElementById("fs").value,tp=document.getElementById("ft").value,c=0;if(KW[q])toast(KW[q]);
+ document.querySelectorAll("#g .t").forEach(function(t){var n=t.dataset.n,ok=(!q||nz(n).indexOf(q)>-1||KW[q])&&(st==="todos"||(st==="ab"&&!t.dataset.done)||(st==="rs"&&t.dataset.done))&&(tp==="todos"||(tp==="g"&&n===gestor)||(tp==="c"&&coord.indexOf(n)>-1)||(tp==="x"&&n!==gestor&&coord.indexOf(n)<0));t.style.display=ok?"":"none";if(ok)c++});
+ if(!c)toast("🔎 Nenhum ticket encontrado. Nem o Grinch se escondeu tão bem.")}
+document.getElementById("bp").onclick=filt;document.getElementById("q").onkeydown=function(e){if(e.key==="Enter")filt()};document.getElementById("fs").onchange=document.getElementById("ft").onchange=filt;
+document.querySelectorAll(".btn[data-m]").forEach(function(b){b.onclick=function(){toast(b.dataset.m);conf()}});
+function snow(){sOn=!sOn;sx0.style.display=sOn?"block":"none";if(!sOn)return;sx0.width=innerWidth;sx0.height=innerHeight;fl=[];for(var i=0;i<130;i++)fl.push({x:Math.random()*sx0.width,y:Math.random()*sx0.height,r:1+Math.random()*3,v:.5+Math.random()*1.5});
+ (function lp(){if(!sOn)return;sc.clearRect(0,0,sx0.width,sx0.height);sc.fillStyle="#fff";fl.forEach(function(f){f.y+=f.v;f.x+=Math.sin(f.y/30);if(f.y>sx0.height){f.y=-5;f.x=Math.random()*sx0.width}sc.beginPath();sc.arc(f.x,f.y,f.r,0,7);sc.fill()});requestAnimationFrame(lp)})()}
+function sleigh(){var s=document.createElement("div");s.className="sl";s.textContent="🦌🦌🦌🛷🎅";document.body.appendChild(s);setTimeout(function(){s.remove()},6200)}
+var NM=["🎄 Você já está no painel mais natalino do Conecta.","🎅 Papai Noel ocupado entregando 8 bilhões de tickets. Retorno em 25/12.","🦌 Renas em manutenção preventiva. Rodolfo pediu folga do nariz.","🎁 Presentes: estoque infinito, retirada só à meia-noite.","✉️ Cartas ao Noel: 96 recebidas, 0 com pedido razoável.","🍗 Ceia aprovada. Sobremesa sem limite de tickets.","⭐ Árvore enfeitada! Luzes em modo festa.","🛟 Chamando o Noel... Posição na fila: 1 de 8 bilhões.","🔔 Sinos: ring ring! Ticket de pausa aberto.","","❄️ Voltando ao Polo Norte… neve liberada!"];
+document.querySelectorAll("nav a").forEach(function(a,i){a.onclick=function(){if(i===9){document.body.style.filter="hue-rotate(80deg) saturate(1.4)";toast("👹 Grinch detectado! Mas o coração dele cresceu 3 tamanhos 💚");setTimeout(function(){document.body.style.filter=""},2600)}else{toast(NM[i]);if(i===2)sleigh();if(i===6)document.body.classList.toggle("party");if(i===10)snow()}}});
+document.querySelectorAll(".lights").forEach(function(l){l.onclick=function(){document.body.classList.toggle("party");toast("💡 Modo festa das luzes!")}});
+var lc2=0;document.getElementById("logo").onclick=function(){if(++lc2===5){lc2=0;snow();conf();toast("🎅 Ho ho ho! Você achou o easter egg do logo!")}};
+var kk=[38,38,40,40,37,39,37,39,66,65],ki=0;document.addEventListener("keydown",function(e){ki=(e.keyCode===kk[ki])?ki+1:(e.keyCode===kk[0]?1:0);if(ki===kk.length){ki=0;sleigh();conf();toast("🛷 Código secreto: o trenó passou!")}});
+(async function(){var v=document.getElementById("vis"),ok=false;try{var db=await claude.use("db"),us=await claude.use("user"),id=us&&await us.id();if(db&&id){ok=true;var c=db.collection("visitas");c.onSnapshot(function(s){v.textContent=s.size},function(){});try{var r=c.doc(id),sn=await r.get();if(!sn.exists)await r.set({em:new Date().toISOString()})}catch(e){}}}catch(e){}
+ if(!ok){try{var n=(parseInt(localStorage.getItem("cv")||"0")||0)+1;localStorage.setItem("cv",n);document.getElementById("vl").textContent="Suas visitas neste aparelho";v.textContent=n}catch(e){document.getElementById("vl").parentNode.style.display="none"}}})();
+</script>
+</body>
+</html>
